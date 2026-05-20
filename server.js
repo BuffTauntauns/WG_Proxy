@@ -1,3 +1,5 @@
+global.fetch = fetch;
+
 const express = require("express");
 const cors = require("cors");
 
@@ -20,14 +22,16 @@ app.get("/data", async (req, res) => {
 });
 
 app.put("/data", async (req, res) => {
-  await fetch(NC_URL, {
+  const r = await fetch(NC_URL, {
     method: "PUT",
     headers: {
       Authorization: AUTH,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(req.body),
+    body: JSON.stringify(req.body, null, 2),
   });
+
+  console.log("PUT STATUS:", r.status);
 
   res.sendStatus(200);
 });
